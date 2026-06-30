@@ -1,0 +1,530 @@
+Core
+hostname CSW
+!
+!
+!
+ip dhcp excluded-address 192.168.110.1 192.168.110.10
+ip dhcp excluded-address 192.168.111.1 192.168.111.10
+ip dhcp excluded-address 192.168.112.1 192.168.112.10
+ip dhcp excluded-address 192.168.113.1 192.168.113.10
+ip dhcp excluded-address 192.168.114.1 192.168.114.10
+ip dhcp excluded-address 192.168.115.1 192.168.115.10
+ip dhcp excluded-address 192.168.116.1 192.168.116.10
+!
+ip dhcp pool vlan110_Pool
+ network 192.168.110.0 255.255.255.0
+ default-router 192.168.110.1
+ip dhcp pool vlan120_Pool
+ network 192.168.111.0 255.255.255.0
+ default-router 192.168.111.1
+ip dhcp pool vlan130_Pool
+ network 192.168.112.0 255.255.255.0
+ default-router 192.168.112.1
+ip dhcp pool vlan140_Pool
+ network 192.168.113.0 255.255.255.0
+ default-router 192.168.113.1
+ip dhcp pool vlan150_Pool
+ network 192.168.114.0 255.255.255.0
+ default-router 192.168.114.1
+ip dhcp pool vlan160_Pool
+ network 192.168.115.0 255.255.255.0
+ default-router 192.168.115.1
+ip dhcp pool vlan170_Pool
+ network 192.168.116.0 255.255.255.0
+ default-router 192.168.116.1
+!
+!
+ip routing
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/1
+!
+interface FastEthernet0/2
+!
+interface FastEthernet0/3
+!
+interface FastEthernet0/4
+!
+interface FastEthernet0/5
+!
+interface FastEthernet0/6
+!
+interface FastEthernet0/7
+!
+interface FastEthernet0/8
+!
+interface FastEthernet0/9
+!
+interface FastEthernet0/10
+!
+interface FastEthernet0/11
+!
+interface FastEthernet0/12
+!
+interface FastEthernet0/13
+!
+interface FastEthernet0/14
+!
+interface FastEthernet0/15
+!
+interface FastEthernet0/16
+!
+interface FastEthernet0/17
+!
+interface FastEthernet0/18
+!
+interface FastEthernet0/19
+!
+interface FastEthernet0/20
+!
+interface FastEthernet0/21
+!
+interface FastEthernet0/22
+!
+interface FastEthernet0/23
+!
+interface FastEthernet0/24
+!
+interface GigabitEthernet0/1
+ no switchport
+ ip address 192.168.100.2 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan110
+ mac-address 0006.2a3d.d401
+ ip address 192.168.110.1 255.255.255.0
+!
+interface Vlan120
+ mac-address 0006.2a3d.d402
+ ip address 192.168.111.1 255.255.255.0
+ ip access-group OBM_BLOCK in
+!
+interface Vlan130
+ mac-address 0006.2a3d.d403
+ ip address 192.168.112.1 255.255.255.0
+ ip access-group HR_BLOCK in
+!
+interface Vlan140
+ mac-address 0006.2a3d.d404
+ ip address 192.168.113.1 255.255.255.0
+!
+interface Vlan150
+ mac-address 0006.2a3d.d405
+ ip address 192.168.114.1 255.255.255.0
+!
+interface Vlan160
+ mac-address 0006.2a3d.d406
+ ip address 192.168.115.1 255.255.255.0
+!
+interface Vlan170
+ mac-address 0006.2a3d.d407
+ ip address 192.168.116.1 255.255.255.0
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 192.168.100.1 
+!
+ip flow-export version 9
+!
+!
+ip access-list extended HR_BLOCK
+ deny ip 192.168.112.0 0.0.0.255 192.168.111.0 0.0.0.255
+ permit ip any any
+ip access-list extended OBM_BLOCK
+ deny ip 192.168.111.0 0.0.0.255 192.168.116.0 0.0.0.255
+ permit ip any any
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+!
+end
+
+
+
+
+Distro
+hostname GDSW
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+!
+interface FastEthernet0/2
+!
+interface FastEthernet0/3
+!
+interface FastEthernet0/4
+!
+interface FastEthernet0/5
+!
+interface FastEthernet0/6
+!
+interface FastEthernet0/7
+!
+interface FastEthernet0/8
+!
+interface FastEthernet0/9
+!
+interface FastEthernet0/10
+!
+interface FastEthernet0/11
+!
+interface FastEthernet0/12
+!
+interface FastEthernet0/13
+!
+interface FastEthernet0/14
+!
+interface FastEthernet0/15
+!
+interface FastEthernet0/16
+!
+interface FastEthernet0/17
+!
+interface FastEthernet0/18
+!
+interface FastEthernet0/19
+!
+interface FastEthernet0/20
+!
+interface FastEthernet0/21
+!
+interface FastEthernet0/22
+!
+interface FastEthernet0/23
+ switchport mode trunk
+!
+interface FastEthernet0/24
+ switchport mode trunk
+!
+interface GigabitEthernet0/1
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ switchport mode trunk
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+
+
+Access
+hostname GASW1
+!
+!
+!
+!
+ip arp inspection vlan 110,120,130,140,150,160,170,200
+!
+ip dhcp snooping vlan 110,120,130,140,150,160,170,200
+ip dhcp snooping
+!
+spanning-tree mode pvst
+spanning-tree portfast default
+spanning-tree portfast bpduguard default
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+ switchport access vlan 150
+ ip dhcp snooping limit rate 10
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security mac-address sticky 000B.BEB5.3B9E
+!
+interface FastEthernet0/2
+ switchport access vlan 140
+ ip dhcp snooping limit rate 10
+ switchport mode access
+ switchport voice vlan 140
+!
+interface FastEthernet0/3
+ switchport access vlan 140
+ ip dhcp snooping limit rate 10
+ switchport mode access
+ switchport voice vlan 140
+!
+interface FastEthernet0/4
+ switchport access vlan 140
+ ip dhcp snooping limit rate 10
+ switchport mode access
+ switchport voice vlan 140
+!
+interface FastEthernet0/5
+ switchport access vlan 140
+ ip dhcp snooping limit rate 10
+ switchport mode access
+ switchport voice vlan 140
+!
+interface FastEthernet0/6
+ switchport access vlan 140
+ ip dhcp snooping limit rate 10
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+!
+interface FastEthernet0/7
+ switchport access vlan 140
+ ip dhcp snooping limit rate 10
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+!
+interface FastEthernet0/8
+ switchport access vlan 160
+ ip dhcp snooping limit rate 10
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+!
+interface FastEthernet0/9
+ switchport access vlan 160
+ ip dhcp snooping limit rate 10
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+!
+interface FastEthernet0/10
+ ip dhcp snooping limit rate 10
+ switchport port-security mac-address sticky 
+!
+interface FastEthernet0/11
+ ip dhcp snooping limit rate 10
+ switchport port-security mac-address sticky 
+!
+interface FastEthernet0/12
+ ip dhcp snooping limit rate 10
+ switchport port-security mac-address sticky 
+!
+interface FastEthernet0/13
+ ip dhcp snooping limit rate 10
+ switchport port-security mac-address sticky 
+!
+interface FastEthernet0/14
+ ip dhcp snooping limit rate 10
+ switchport port-security mac-address sticky 
+!
+interface FastEthernet0/15
+ ip dhcp snooping limit rate 10
+ switchport port-security mac-address sticky 
+!
+interface FastEthernet0/16
+ ip dhcp snooping limit rate 10
+!
+interface FastEthernet0/17
+ ip dhcp snooping limit rate 10
+!
+interface FastEthernet0/18
+ ip dhcp snooping limit rate 10
+!
+interface FastEthernet0/19
+ ip dhcp snooping limit rate 10
+!
+interface FastEthernet0/20
+ ip dhcp snooping limit rate 10
+!
+interface FastEthernet0/21
+ ip dhcp snooping limit rate 10
+!
+interface FastEthernet0/22
+ ip dhcp snooping limit rate 10
+!
+interface FastEthernet0/23
+ ip dhcp snooping limit rate 10
+!
+interface FastEthernet0/24
+ ip dhcp snooping limit rate 10
+!
+interface GigabitEthernet0/1
+ ip arp inspection trust
+ ip dhcp snooping trust
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ ip arp inspection trust
+ ip dhcp snooping trust
+ switchport mode trunk
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+
+
+GASW1#
+GASW1#
+
+ASA Firewall
+sh run
+: Saved
+:
+ASA Version 8.4(2)
+!
+hostname ciscoasa
+domain-name sh
+names
+!
+interface Ethernet0/0
+ switchport access vlan 2
+!
+interface Ethernet0/1
+!
+interface Ethernet0/2
+!
+interface Ethernet0/3
+ switchport access vlan 3
+!
+interface Ethernet0/4
+!
+interface Ethernet0/5
+!
+interface Ethernet0/6
+!
+interface Ethernet0/7
+!
+interface Vlan1
+ nameif inside
+ security-level 100
+ ip address 192.168.1.1 255.255.255.0
+!
+interface Vlan2
+ nameif outside
+ security-level 0
+ ip address 203.0.113.2 255.255.255.252
+!
+interface Vlan3
+ no forward interface Vlan1
+ nameif dmz
+ security-level 50
+ no ip address
+!
+object network WEBSERVER
+ host 172.16.50.10
+ nat (dmz,outside) static 203.0.113.10
+object network internals
+ subnet 192.168.0.0 255.255.0.0
+ nat (inside,outside) dynamic interface
+!
+route outside 0.0.0.0 0.0.0.0 203.0.113.1 1
+!
+access-list INSIDE_POLICY extended permit tcp any any eq www
+access-list INSIDE_POLICY extended permit tcp any any eq 443
+access-list INSIDE_POLICY extended deny ip any any
+access-list INSIDE_POLICY extended deny tcp any any eq telnet
+access-list INSIDE_POLICY extended permit udp any any eq domain
+access-list OUTSIDE_IN extended permit tcp any host 172.16.50.10 eq www
+access-list OUTSIDE_IN extended permit tcp any host 172.16.50.10 eq 443
+access-list DMZ_POLICY extended deny ip any 192.168.0.0 255.255.0.0
+access-list DMZ_POLICY extended permit ip any any
+access-list VPN_ACL extended permit ip 192.168.0.0 255.255.0.0 10.10.0.0 255.255.0.0
+!
+!
+access-group INSIDE_POLICY in interface inside
+access-group OUTSIDE_IN in interface outside
+access-group DMZ_POLICY in interface dmz
+!
+!
+!
+!
+!
+telnet timeout 5
+ssh timeout 5
+!
+dhcpd auto_config outside
+!
+!
+dhcpd address 192.168.1.5-192.168.1.36 inside
+dhcpd enable inside
+!
+!
+crypto ipsec ikev1 transform-set MYSET esp-aes esp-sha-hmac
+!
+crypto map VPNMAP 10 match address VPN_ACL
+crypto map VPNMAP 10 set peer 198.51.100.2 
+crypto map VPNMAP 10 set ikev1 transform-set MYSET 
+crypto map VPNMAP interface outside
+crypto ikev1 enable outside
+crypto ikev1 policy 10
+ encr aes
+ authentication pre-share
+ group 2
+!
+tunnel-group 198.51.100.2 type ipsec-l2l
+tunnel-group 198.51.100.2 ipsec-attributes
+ ikev1 pre-shared-key Cisco123
+!
+ciscoasa# 
+
